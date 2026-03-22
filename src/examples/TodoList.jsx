@@ -1,30 +1,15 @@
 import React, { useState } from 'react';
-import './components.css';
+import { useTasks } from '../hooks';
 
-const ToDoFunction = () => {
-  const [tasks, setTasks] = useState([]);
+function TodoList() {
   const [newTask, setNewTask] = useState('');
+  const { tasks, addTask, deleteTask, toggleTaskCompletion } = useTasks();
 
-  const addTask = () => {
+  const handleAddTask = () => {
     if (newTask.trim()) {
-      setTasks([
-        ...tasks,
-        { id: Date.now(), text: newTask, completed: false },
-      ]);
+      addTask({ text: newTask });
       setNewTask('');
     }
-  };
-
-  const deleteTask = (taskId) => {
-    setTasks(tasks.filter(task => task.id !== taskId));
-  };
-
-  const toggleTaskCompletion = (taskId) => {
-    setTasks(tasks.map(task =>
-      task.id === taskId
-        ? { ...task, completed: !task.completed }
-        : task
-    ));
   };
 
   return (
@@ -39,7 +24,7 @@ const ToDoFunction = () => {
           placeholder="Add a new task..."
           className="todo-input"
         />
-        <button className="add-task-button" onClick={addTask}>Add Task</button>
+        <button className="add-task-button" onClick={handleAddTask}>Add Task</button>
       </div>
 
       <ul className="todo-list">
@@ -65,6 +50,6 @@ const ToDoFunction = () => {
       </ul>
     </div>
   );
-};
+}
 
-export default ToDoFunction;
+export default TodoList;

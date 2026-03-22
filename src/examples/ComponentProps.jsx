@@ -1,5 +1,4 @@
 import React from 'react';
-import './components.css';
 
 function Header(props) {
   return (
@@ -18,7 +17,7 @@ function Footer(props) {
   );
 }
 
-function App() {
+function ComponentProps() {
   const title = "Welcome to My React App";
   const tagline = "Building great apps with React";
   const copyright = "© 2025 MyApp, All Rights Reserved";
@@ -34,4 +33,4 @@ function App() {
   );
 }
 
-export default App;
+export default ComponentProps;

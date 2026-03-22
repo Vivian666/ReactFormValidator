@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import './components.css';
 
 const ProfileCard = ({ name, bio, profilePicture }) => {
   const [bgColor, setBgColor] = useState('#f0f0f0');
@@ -38,7 +37,7 @@ const ProfileCard = ({ name, bio, profilePicture }) => {
   );
 };
 
-const App = () => {
+function ProfileCardApp() {
   return (
     <div className="profile-card-container">
       <ProfileCard
@@ -48,6 +47,6 @@ const App = () => {
       />
     </div>
   );
-};
+}
 
-export default App;
+export default ProfileCardApp;
