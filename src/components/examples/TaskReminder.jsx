@@ -1,22 +1,8 @@
 import React, { useState } from 'react';
-import './components.css';
+import ExampleWrapper from '../shared/ExampleWrapper';
+import { formatDate, getTodayDate } from '../../utils/dateUtils';
 
-const formatDate = (dateString) => {
-  if (!dateString) return '';
-  const date = new Date(dateString);
-  const options = { year: 'numeric', month: 'long', day: 'numeric' };
-  return date.toLocaleDateString('zh-CN', options);
-};
-
-const getTodayDate = () => {
-  const today = new Date();
-  const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).padStart(2, '0');
-  const day = String(today.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-};
-
-function TaskForm({ addTask }) {
+const TaskForm = ({ addTask }) => {
   const [taskName, setTaskName] = useState('');
   const [dueDate, setDueDate] = useState(getTodayDate());
   const [description, setDescription] = useState('');
@@ -66,9 +52,9 @@ function TaskForm({ addTask }) {
       <button type="submit">Add Task</button>
     </form>
   );
-}
+};
 
-function Filter({ setFilter, currentFilter }) {
+const Filter = ({ setFilter, currentFilter }) => {
   return (
     <div className="filter-buttons">
       <button 
@@ -85,9 +71,9 @@ function Filter({ setFilter, currentFilter }) {
       >Pending Tasks</button>
     </div>
   );
-}
+};
 
-function TaskList({ tasks, setTasks }) {
+const TaskList = ({ tasks, setTasks }) => {
   const toggleTaskCompletion = (taskId) => {
     setTasks(
       tasks.map((task) =>
@@ -130,9 +116,9 @@ function TaskList({ tasks, setTasks }) {
       )}
     </div>
   );
-}
+};
 
-function App() {
+const TaskReminder = () => {
   const [tasks, setTasks] = useState([]);
   const [filter, setFilter] = useState('all');
 
@@ -151,13 +137,14 @@ function App() {
   });
 
   return (
-    <div className="task-reminder-container">
-      <h1>Task Reminder</h1>
-      <TaskForm addTask={addTask} />
-      <Filter setFilter={handleFilterChange} currentFilter={filter} />
-      <TaskList tasks={filteredTasks} setTasks={setTasks} />
-    </div>
+    <ExampleWrapper title="Task Reminder">
+      <div className="task-reminder-container">
+        <TaskForm addTask={addTask} />
+        <Filter setFilter={handleFilterChange} currentFilter={filter} />
+        <TaskList tasks={filteredTasks} setTasks={setTasks} />
+      </div>
+    </ExampleWrapper>
   );
-}
+};
 
-export default App;
+export default TaskReminder;

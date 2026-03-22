@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import './components.css';
+import ExampleWrapper from '../shared/ExampleWrapper';
 
 const API_URL = 'https://jsonplaceholder.typicode.com/users';
 
@@ -88,23 +88,23 @@ class DataFetcher extends Component {
                 <th>Email</th>
                 <th>City</th>
               </tr>
-            </thead>
+              </thead>
             <tbody>
               {filteredData.length > 0 ? (
-                filteredData.map((item) => (
-                  <tr key={item.id}>
-                    <td>{item.name}</td>
-                    <td>{item.email}</td>
-                    <td>{item.address.city}</td>
-                  </tr>
-                ))
-              ) : (
-                <tr>
-                  <td colSpan="3" className="no-results">No results found.</td>
+              filteredData.map((item) => (
+                <tr key={item.id}>
+                  <td>{item.name}</td>
+                  <td>{item.email}</td>
+                  <td>{item.address.city}</td>
                 </tr>
-              )}
-            </tbody>
-          </table>
+              ))
+            ) : (
+              <tr>
+                <td colSpan="3" className="no-results">No results found.</td>
+              </tr>
+            )}
+          </tbody>
+        </table>
         )}
 
         <button className="refresh-btn" onClick={this.fetchData}>Refresh Data</button>
@@ -113,12 +113,14 @@ class DataFetcher extends Component {
   }
 }
 
-const App = () => {
+const DataFetcherExample = () => {
   return (
-    <React.StrictMode>
-      <DataFetcher />
-    </React.StrictMode>
+    <ExampleWrapper>
+      <React.StrictMode>
+        <DataFetcher />
+      </React.StrictMode>
+    </ExampleWrapper>
   );
 };
 
-export default App;
+export default DataFetcherExample;

@@ -1,7 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
-import './components.css';
+import ExampleWrapper from '../shared/ExampleWrapper';
 
 const Home = () => {
   return (
@@ -59,23 +59,25 @@ const Navbar = () => {
           </NavLink>
         </li>
       </ul>
-    </nav>
+      </nav>
   );
 };
 
-const App = () => {
+const RouterApp = () => {
   return (
-    <Router>
-      <div className="router-container">
-        <Navbar />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-        </Routes>
-      </div>
-    </Router>
+    <ExampleWrapper>
+      <Router>
+        <div className="router-container">
+          <Navbar />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+          </Routes>
+        </div>
+      </Router>
+    </ExampleWrapper>
   );
 };
 
-export default App;
+export default RouterApp;

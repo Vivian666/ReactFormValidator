@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import './components.css';
+import ExampleWrapper from '../shared/ExampleWrapper';
 
 const ProfileCard = ({ name, bio, profilePicture }) => {
   const [bgColor, setBgColor] = useState('#f0f0f0');
@@ -38,16 +38,18 @@ const ProfileCard = ({ name, bio, profilePicture }) => {
   );
 };
 
-const App = () => {
+const ProfileCardExample = () => {
   return (
-    <div className="profile-card-container">
-      <ProfileCard
-        name="Profil Name"
-        bio="Hello I am a Computer science student in BLDEACET "
-        profilePicture="logo.png"
-      />
-    </div>
+    <ExampleWrapper>
+      <div className="profile-card-container">
+        <ProfileCard
+          name="Profil Name"
+          bio="Hello I am a Computer science student in BLDEACET "
+          profilePicture="logo.png"
+        />
+      </div>
+    </ExampleWrapper>
   );
 };
 
-export default App;
+export default ProfileCardExample;
