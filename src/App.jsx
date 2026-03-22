@@ -1,35 +1,77 @@
 import { useState } from 'react';
-import File1 from './components/1';
-import File2 from './components/2';
-import File3 from './components/3';
-import File4 from './components/4';
-import File5 from './components/5';
-import File6 from './components/6';
-import File7 from './components/7';
-import File8 from './components/8';
-import File9 from './components/9';
-import File10 from './components/10';
-import ColorPalette from './components/App';
+import {
+  DynamicTextDisplay,
+  ComponentComposition,
+  CounterApp,
+  TodoList,
+  ImageGallery,
+  RegistrationForm,
+  ProfileCard,
+  TaskReminder,
+  ReactRouter,
+  DataFetcher,
+} from './examples';
 import './App.css';
 
+/**
+ * 学习示例配置
+ * 每个示例包含唯一的 id、显示标签和对应的组件
+ */
+const EXAMPLES = [
+  { id: '1', label: '1. 动态文本显示', component: DynamicTextDisplay },
+  { id: '2', label: '2. 组件组合与 Props', component: ComponentComposition },
+  { id: '3', label: '3. 计数器应用', component: CounterApp },
+  { id: '4', label: '4. 待办事项列表', component: TodoList },
+  { id: '5', label: '5. 动态图片库', component: ImageGallery },
+  { id: '6', label: '6. 注册表单验证', component: RegistrationForm },
+  { id: '7', label: '7. 个人资料卡片', component: ProfileCard },
+  { id: '8', label: '8. 任务提醒应用', component: TaskReminder },
+  { id: '9', label: '9. React Router 应用', component: ReactRouter },
+  { id: '10', label: '10. API 数据获取', component: DataFetcher },
+];
+
+/**
+ * 侧边栏菜单组件
+ * @param {object} props
+ * @param {array} props.examples - 示例列表
+ * @param {string} props.activeTab - 当前激活的标签
+ * @param {function} props.onTabChange - 标签切换回调
+ */
+const Sidebar = ({ examples, activeTab, onTabChange }) => (
+  <nav className="sidebar">
+    <h3>项目列表</h3>
+    <ul className="menu-list">
+      {examples.map((example) => (
+        <li key={example.id}>
+          <button
+            className={`menu-btn ${activeTab === example.id ? 'active' : ''}`}
+            onClick={() => onTabChange(example.id)}
+          >
+            {example.label}
+          </button>
+        </li>
+      ))}
+    </ul>
+  </nav>
+);
+
+/**
+ * 欢迎页面组件
+ */
+const WelcomePage = () => (
+  <div className="welcome">
+    <h2>欢迎来到 ReactFormValidator</h2>
+    <p>选择左侧项目开始学习 React！</p>
+  </div>
+);
+
+/**
+ * 主应用组件
+ */
 export default function App() {
   const [activeTab, setActiveTab] = useState('menu');
 
-  const components = [
-    { id: '1', label: '1.动态文本显示', component: File1 },
-    { id: '2', label: '2.组件组合与Props', component: File2 },
-    { id: '3', label: '3.计数器应用', component: File3 },
-    { id: '4', label: '4.待办事项列表', component: File4 },
-    { id: '5', label: '5.动态图片库', component: File5 },
-    { id: '6', label: '6.注册表单验证', component: File6 },
-    { id: '7', label: '7.个人资料卡片', component: File7 },
-    { id: '8', label: '8.任务提醒应用', component: File8 },
-    { id: '9', label: '9.React Router应用', component: File9 },
-    { id: '10', label: '10.API数据获取', component: File10 },
-    // { id: 'app', label: '11.颜色选择器', component: ColorPalette },
-  ];
-
-  const ActiveComponent = components.find(c => c.id === activeTab)?.component;
+  const ActiveComponent = EXAMPLES.find((e) => e.id === activeTab)?.component;
 
   return (
     <div className="app-container">
@@ -39,30 +81,15 @@ export default function App() {
       </header>
 
       <div className="app-wrapper">
-        {/* 侧边栏菜单 */}
-        <nav className="sidebar">
-          <h3>项目列表</h3>
-          <ul className="menu-list">
-            {components.map(comp => (
-              <li key={comp.id}>
-                <button
-                  className={`menu-btn ${activeTab === comp.id ? 'active' : ''}`}
-                  onClick={() => setActiveTab(comp.id)}
-                >
-                  {comp.label}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <Sidebar
+          examples={EXAMPLES}
+          activeTab={activeTab}
+          onTabChange={setActiveTab}
+        />
 
-        {/* 内容区 */}
         <main className="content">
           {activeTab === 'menu' ? (
-            <div className="welcome">
-              <h2>欢迎来到 ReactFormValidator</h2>
-              <p>选择左侧项目开始学习 React！</p>
-            </div>
+            <WelcomePage />
           ) : (
             <div className="component-wrapper">
               {ActiveComponent && <ActiveComponent />}

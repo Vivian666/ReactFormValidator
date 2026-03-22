@@ -1,6 +1,14 @@
-import React, { useState } from 'react';
-import './components.css';
+import { useState } from 'react';
+import { ExampleContainer } from '../../shared/components';
+import './styles.css';
 
+/**
+ * 个人资料卡片组件
+ * @param {object} props
+ * @param {string} props.name - 用户名
+ * @param {string} props.bio - 简介
+ * @param {string} props.profilePicture - 头像 URL
+ */
 const ProfileCard = ({ name, bio, profilePicture }) => {
   const [bgColor, setBgColor] = useState('#f0f0f0');
 
@@ -38,16 +46,22 @@ const ProfileCard = ({ name, bio, profilePicture }) => {
   );
 };
 
-const App = () => {
+/**
+ * 示例7: 个人资料卡片
+ * 演示事件处理和动态样式
+ */
+const ProfileCardExample = () => {
   return (
-    <div className="profile-card-container">
-      <ProfileCard
-        name="Profil Name"
-        bio="Hello I am a Computer science student in BLDEACET "
-        profilePicture="logo.png"
-      />
-    </div>
+    <ExampleContainer title="Profile Card">
+      <div className="profile-card-container">
+        <ProfileCard
+          name="Profile Name"
+          bio="Hello I am a Computer science student in BLDEACET"
+          profilePicture="logo.png"
+        />
+      </div>
+    </ExampleContainer>
   );
 };
 
-export default App;
+export default ProfileCardExample;

@@ -1,0 +1,44 @@
+.cc-container {
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.cc-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 2rem;
+  text-align: center;
+}
+
+.cc-header h1 {
+  font-size: 2rem;
+  margin: 0;
+}
+
+.cc-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8f9fa;
+  padding: 2rem;
+}
+
+.cc-content p {
+  color: #4a5568;
+  font-size: 1.1rem;
+}
+
+.cc-footer {
+  background: #2d3748;
+  color: #a0aec0;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.cc-footer p {
+  margin: 0.3rem 0;
+}
