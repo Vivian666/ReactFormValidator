@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import './components.css';
 
 const Form = () => {
   const [formData, setFormData] = useState({
@@ -147,12 +146,12 @@ const Form = () => {
   );
 };
 
-const App = () => {
+function RegistrationForm() {
   return (
     <div className="App">
       <Form />
     </div>
   );
-};
+}
 
-export default App;
+export default RegistrationForm;

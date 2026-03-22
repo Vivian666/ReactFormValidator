@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import './components.css';
 
-function App() {
+function DynamicTextDisplay() {
   const [text, setText] = useState('');
 
   const handleChange = (event) => {
@@ -25,4 +24,4 @@ function App() {
   );
 }
 
-export default App;
+export default DynamicTextDisplay;

@@ -1,5 +1,4 @@
 import React, { Component } from 'react';
-import './components.css';
 
 const API_URL = 'https://jsonplaceholder.typicode.com/users';
 
@@ -113,12 +112,12 @@ class DataFetcher extends Component {
   }
 }
 
-const App = () => {
+function ApiDataFetcher() {
   return (
     <React.StrictMode>
       <DataFetcher />
     </React.StrictMode>
   );
-};
+}
 
-export default App;
+export default ApiDataFetcher;

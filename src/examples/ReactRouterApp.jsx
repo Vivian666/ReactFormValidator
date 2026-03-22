@@ -1,7 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
-import './components.css';
 
 const Home = () => {
   return (
@@ -63,7 +62,7 @@ const Navbar = () => {
   );
 };
 
-const App = () => {
+function ReactRouterApp() {
   return (
     <Router>
       <div className="router-container">
@@ -76,6 +75,6 @@ const App = () => {
       </div>
     </Router>
   );
-};
+}
 
-export default App;
+export default ReactRouterApp;

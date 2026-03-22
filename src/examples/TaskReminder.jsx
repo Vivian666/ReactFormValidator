@@ -1,20 +1,5 @@
 import React, { useState } from 'react';
-import './components.css';
-
-const formatDate = (dateString) => {
-  if (!dateString) return '';
-  const date = new Date(dateString);
-  const options = { year: 'numeric', month: 'long', day: 'numeric' };
-  return date.toLocaleDateString('zh-CN', options);
-};
-
-const getTodayDate = () => {
-  const today = new Date();
-  const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).padStart(2, '0');
-  const day = String(today.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-};
+import { formatDate, getTodayDate } from '../utils';
 
 function TaskForm({ addTask }) {
   const [taskName, setTaskName] = useState('');
@@ -132,7 +117,7 @@ function TaskList({ tasks, setTasks }) {
   );
 }
 
-function App() {
+function TaskReminder() {
   const [tasks, setTasks] = useState([]);
   const [filter, setFilter] = useState('all');
 
@@ -160,4 +145,4 @@ function App() {
   );
 }
 
-export default App;
+export default TaskReminder;
